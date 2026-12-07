@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Metrezo : démonstration</title>
+<noscript><meta http-equiv="refresh" content="0; url=../../boutique/"></noscript>
+<style>body{font-family:system-ui,sans-serif;margin:3em auto;max-width:32em;padding:0 1em;color:#222}</style>
+</head>
+<body>
+<p>Ouverture de la démonstration… <a href="../../boutique/">Si rien ne se passe, cliquez ici.</a></p>
+<p style="font-size:.8em;color:#666">Mesure d'audience : un simple compte des ouvertures de ce lien, par GoatCounter, sans cookies et sans donnée personnelle.</p>
+<script>
+(function () {
+  var cible = "../../boutique/", parti = false;
+  function aller() { if (!parti) { parti = true; location.replace(cible); } }
+  window.goatcounter = { no_onload: true };
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://gc.zgo.at/count.js";
+  s.setAttribute("data-goatcounter", "https://metrezo.goatcounter.com/count");
+  s.onload = function () {
+    try { window.goatcounter.count({ path: "vague-0712", title: "Vague du 07/12 (interlocuteur nommé)" }); } catch (e) {}
+    setTimeout(aller, 400);
+  };
+  s.onerror = aller;
+  document.head.appendChild(s);
+  setTimeout(aller, 2000);
+})();
+</script>
+</body>
+</html>
