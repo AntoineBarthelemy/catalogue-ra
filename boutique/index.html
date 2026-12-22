@@ -340,5 +340,27 @@ vue.addEventListener("progress", (e) => {
 montrer(0);
 </script>
 
+<script>
+// Mesure d'audience sans cookie : un simple compte des gestes, jamais une photo ni une donnée personnelle.
+(function () {
+  const attente = [];
+  function vider() { while (attente.length && window.goatcounter && window.goatcounter.count) window.goatcounter.count(attente.shift()); }
+  function compte(nom) { attente.push({ path: "demo-" + nom, title: "Démo : " + nom, event: true }); vider(); }
+  const t = setInterval(() => { vider(); }, 1000); setTimeout(() => clearInterval(t), 30000);
+  const id = () => PRODUITS[courant].id, el = (x) => document.getElementById(x);
+  el("vignettes").addEventListener("click", (e) => { if (e.target.closest("button")) compte("fiche-" + id()); });
+  let demande = 0;
+  el("voir").addEventListener("click", () => { compte("voir-chez-moi"); demande = vue.canActivateAR ? Date.now() : 0; if (!vue.canActivateAR) compte("ra-indisponible"); });
+  const ouverte = () => { if (demande && Date.now() - demande < 15000) { demande = 0; compte("ra-ouverte"); } };
+  vue.addEventListener("ar-status", (e) => { if (e.detail.status === "session-started") ouverte(); });
+  document.addEventListener("visibilitychange", () => { if (document.hidden) ouverte(); });
+  el("avecPhoto").addEventListener("click", () => compte("voir-avec-ma-photo"));
+  el("iaFichier").addEventListener("change", () => compte("photo-choisie"), true);
+  el("poseGarder").addEventListener("click", () => compte("photo-gardee"));
+  document.addEventListener("click", (e) => { if (e.target.closest && e.target.closest('a[href^="mailto:"],a[href^="tel:"]')) compte("contact"); });
+})();
+</script>
+<script>window.goatcounter = { path: "demo" };</script>
+<script data-goatcounter="https://metrezo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
