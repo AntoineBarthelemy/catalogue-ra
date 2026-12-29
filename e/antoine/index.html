@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow, noarchive"><meta name="referrer" content="no-referrer">
+<title>Essai des 5 meubles</title>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js"></script><style>:root{--fond:#f6f4f0;--surface:#fff;--texte:#23201c;--doux:#625b52;--trait:#e0d9cf;--accent:#2e5b4f;--surAccent:#fff;--scene:#ece7df;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--fond:#161513;--surface:#201e1b;--texte:#ece8e1;--doux:#b0a89e;--trait:#38332d;--accent:#7cc0a9;--surAccent:#10201b;--scene:#d8d2c8}}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--fond);color:var(--texte);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+main{max-width:620px;margin:0 auto;padding:14px 16px 32px;display:grid;gap:14px}h1{font-size:clamp(23px,6.4vw,31px);line-height:1.15;margin:0;text-wrap:balance}p{margin:0}
+.scene{position:relative;background:var(--scene);border-radius:14px;overflow:hidden;height:min(48dvh,440px)}model-viewer{width:100%;height:100%;--poster-color:transparent}
+.charge{position:absolute;left:0;top:0;height:4px;width:0;background:#2e5b4f}
+.btn{font:600 18px system-ui,sans-serif;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--accent);color:var(--surAccent);cursor:pointer}.btn:focus-visible,.choix button:focus-visible{outline:3px solid var(--texte);outline-offset:2px}.btn[disabled]{opacity:.55}
+.doux{color:var(--doux);font-size:14px}ol{margin:0;padding-left:22px;display:grid;gap:4px}
+.choix{display:flex;gap:8px;overflow-x:auto;padding:3px}.choix button{flex:none;font:500 14px system-ui,sans-serif;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--trait);background:var(--surface);color:var(--texte)}.choix [aria-pressed=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.qr{background:#fff;border-radius:12px;padding:8px;width:220px;justify-self:center}.qr svg{display:block;width:100%;height:auto}.carte{background:var(--surface);border:1px solid var(--trait);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+footer{border-top:1px solid var(--trait);padding-top:14px;font-size:13px;color:var(--doux);display:grid;gap:8px}footer svg{height:30px;width:auto}</style></head><body><main>
+<h1>Essai des 5 meubles sur ton téléphone</h1>
+<div class="choix" id="choix" role="group" aria-label="Meuble"></div>
+<div class="scene"><model-viewer id="vue" camera-controls touch-action="pan-y" shadow-intensity="1" shadow-softness="0.6" environment-image="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor" camera-orbit="-30deg 75deg auto" interaction-prompt="none"><div class="charge" id="charge" slot="progress-bar"></div><span slot="ar-button" hidden></span></model-viewer></div>
+<p class="doux" id="cotes"></p>
+<button class="btn" id="voir" type="button" disabled>Chargement du meuble…</button>
+<p class="doux" id="etat" role="status" hidden></p>
+<ol id="gestes"><li>Touchez « Voir chez moi » et autorisez la caméra.</li><li>Visez le sol et bougez lentement le téléphone.</li><li>Le meuble se pose à sa vraie taille : tournez autour.</li></ol>
+<div class="carte" id="ordi" hidden><b>À essayer avec votre téléphone</b><p>Scannez ce code avec l'appareil photo : la page s'ouvre, sans application à installer.</p><div class="qr" role="img" aria-label="Code QR vers cette page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 37 37" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h37v37H0z"/><path stroke="#000000" d="M2 2.5h7m10 0h4m2 0h1m2 0h7M2 3.5h1m5 0h1m2 0h2m4 0h1m1 0h1m2 0h1m1 0h1m3 0h1m5 0h1M2 4.5h1m1 0h3m1 0h1m1 0h3m3 0h1m1 0h1m3 0h3m1 0h1m1 0h1m1 0h3m1 0h1M2 5.5h1m1 0h3m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m3 0h3m1 0h1m1 0h3m1 0h1M2 6.5h1m1 0h3m1 0h1m1 0h1m2 0h9m3 0h2m1 0h1m1 0h3m1 0h1M2 7.5h1m5 0h1m1 0h1m1 0h5m5 0h1m1 0h1m3 0h1m5 0h1M2 8.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 9.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2M2 10.5h1m1 0h5m3 0h2m1 0h2m1 0h2m4 0h1m1 0h1m1 0h5M2 11.5h2m5 0h2m1 0h1m2 0h1m2 0h6m1 0h1m2 0h2m1 0h2m1 0h1M5 12.5h1m1 0h3m2 0h8m3 0h1m3 0h1m2 0h1m1 0h2M2 13.5h1m3 0h1m2 0h3m2 0h2m1 0h4m2 0h3m1 0h1m2 0h3M2 14.5h1m1 0h2m2 0h1m2 0h3m2 0h3m2 0h1m2 0h3m2 0h3m1 0h1M3 15.5h1m1 0h2m2 0h1m1 0h1m1 0h3m1 0h1m2 0h4m1 0h1m2 0h1m3 0h3M3 16.5h2m2 0h2m2 0h3m1 0h1m1 0h2m4 0h2m2 0h2m2 0h3M2 17.5h1m1 0h1m1 0h1m4 0h7m3 0h5m1 0h2m2 0h2M2 18.5h1m1 0h2m1 0h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h4m1 0h2m3 0h1M4 19.5h1m2 0h1m1 0h4m1 0h3m1 0h1m1 0h3m2 0h1m2 0h2m1 0h4M3 20.5h2m3 0h1m2 0h7m2 0h1m3 0h1m1 0h5m1 0h2M3 21.5h5m1 0h1m2 0h4m1 0h2m3 0h2m3 0h1m1 0h5M3 22.5h3m1 0h2m1 0h2m2 0h2m1 0h1m2 0h1m3 0h1m1 0h2m2 0h2M2 23.5h5m2 0h2m1 0h4m1 0h3m1 0h8m2 0h1m2 0h1M2 24.5h1m5 0h2m1 0h1m1 0h2m1 0h1m5 0h1m7 0h1m1 0h2M2 25.5h1m2 0h1m5 0h5m2 0h1m4 0h1m2 0h2m3 0h3M2 26.5h1m5 0h1m1 0h1m2 0h1m5 0h1m1 0h2m1 0h1m1 0h5m2 0h1M10 27.5h1m1 0h4m2 0h2m1 0h3m1 0h2m3 0h1m1 0h1m1 0h1M2 28.5h7m4 0h1m3 0h1m1 0h1m3 0h4m1 0h1m1 0h1m1 0h2M2 29.5h1m5 0h1m1 0h1m3 0h1m3 0h4m1 0h1m1 0h2m3 0h5M2 30.5h1m1 0h3m1 0h1m1 0h3m5 0h1m5 0h1m1 0h6M2 31.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m1 0h5m3 0h1m2 0h2m1 0h2M2 32.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1M2 33.5h1m5 0h1m5 0h1m2 0h1m3 0h4m5 0h3M2 34.5h7m1 0h3m4 0h1m1 0h4m1 0h3m1 0h2m3 0h1"/></svg>
+</div></div>
+<footer><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="800" height="800">
+  <rect width="200" height="200" fill="#1f4d45"/>
+  <path d="M52 72 V52 H72 M128 52 H148 V72 M148 128 V148 H128 M72 148 H52 V128" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M74 112 V92 a8 8 0 0 1 16 0 V104 H110 V92 a8 8 0 0 1 16 0 V112 Z" fill="#f2c14e"/>
+  <rect x="70" y="110" width="60" height="16" rx="5" fill="#f2c14e"/>
+  <path d="M76 126 V134 M124 126 V134" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M62 138 H138" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+</svg>
+<p>Page d'essai interne : 5 représentations 3D faites par Metrezo d'après les photos et les cotes publiques des marques.</p><p>L'image de votre caméra reste sur votre téléphone : rien n'est enregistré ni envoyé.</p></footer>
+</main><script>
+const L=[{"glb":"../modeles/fauteuil-timber.glb","img":"../images/fauteuil-timber.jpg","nom":"le fauteuil Timber","cotes":"93 x 104,5 x 75 cm","marque":"Kann Design"},{"glb":"../modeles/console-star.glb","img":"../images/console-star.jpg","nom":"la console Star","cotes":"110 x 42 x 85 cm","marque":"Coedition"},{"glb":"../modeles/table-pleonie.glb","img":"../images/table-pleonie.jpg","nom":"la table Pléonié","cotes":"80 x 40 x 55 cm","marque":"Micheli Design"},{"glb":"../modeles/tabouret-chene.glb","img":"../images/tabouret-chene.jpg","nom":"le tabouret en chêne","cotes":"36 x 34 x 47 cm","marque":"Manufacture Jacquemin"},{"glb":"../modeles/banc-pap.glb","img":"../images/banc-pap.jpg","nom":"le banc PAP","cotes":"60 x 40 x 45 cm","marque":"Delavelle"}],$=(i)=>document.getElementById(i),v=$("vue"),b=$("voir");let k=0;
+function montrer(i){k=i;const p=L[i];b.disabled=true;b.textContent="Chargement du meuble…";$("etat").hidden=true;v.poster=p.img;v.alt="Vue 3D : "+p.nom;v.src=p.glb;$("cotes").textContent=p.marque+", "+p.nom+" : "+p.cotes+" (largeur, profondeur, hauteur)";const c=$("choix");if(c)[...c.children].forEach((x,j)=>x.setAttribute("aria-pressed",String(j===i)));}
+v.addEventListener("progress",(e)=>{const f=e.detail.totalProgress;$("charge").style.width=(f<1?f*100:0)+"%"});
+v.addEventListener("load",()=>{b.disabled=false;b.textContent="Voir chez moi"});
+v.addEventListener("error",()=>{b.textContent="Le meuble ne s'est pas chargé";$("etat").textContent="Rechargez la page pour réessayer.";$("etat").hidden=false});
+v.addEventListener("ar-status",(e)=>{if(e.detail.status==="failed"){$("etat").textContent="La réalité augmentée n'a pas pu s'ouvrir sur ce téléphone.";$("etat").hidden=false}});
+b.addEventListener("click",()=>{if(v.canActivateAR){v.activateAR();return}const o=matchMedia("(hover: hover) and (pointer: fine)").matches;$("ordi").hidden=!o;if(o)$("ordi").scrollIntoView({behavior:"smooth",block:"center"});else{$("etat").textContent="Ce téléphone ne propose pas la réalité augmentée. Vous pouvez tourner le meuble du doigt.";$("etat").hidden=false}});
+const c=$("choix");if(c)L.forEach((p,i)=>{const x=document.createElement("button");x.type="button";x.textContent=p.nom.replace(/^(le|la) /,"");x.onclick=()=>montrer(i);c.appendChild(x)});
+montrer(0);</script>
+</body></html>
